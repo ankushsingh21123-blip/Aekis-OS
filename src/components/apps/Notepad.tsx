@@ -5,36 +5,64 @@ interface NotepadProps {
   onClose: () => void;
 }
 
-const Notepad = ({ windowId, onClose }: NotepadProps) => {
-  const [content, setContent] = useState(
-    `Welcome to Fake OS Notepad!\n\nThis is a simple text editor that mimics Windows Notepad.\n\nYou can type anything here and it will be saved in memory.\n\nFeatures:\n- Basic text editing\n- Auto-save to state\n- Windows-style interface\n\nTry typing something below:`
-  );
+const key = 'nova.notepad.v1';
+const warning = 'Temporary draft. Download before reloading.';
+let temporary: string | undefined;
+
+function readDraft() {
+  if (temporary !== undefined) return { text: temporary, status: warning };
+  try {
+    return { text: localStorage.getItem(key) ?? '', status: 'Saves in this browser' };
+  } catch {
+    return { text: '', status: warning };
+  }
+}
+
+const Notepad = (_props: NotepadProps) => {
+  const [{ text, status }, setDraft] = useState(readDraft);
+
+  function update(value: string) {
+    try {
+      if (value) localStorage.setItem(key, value);
+      else localStorage.removeItem(key);
+      temporary = undefined;
+      setDraft({ text: value, status: value ? 'Saved in this browser' : 'Draft cleared' });
+    } catch {
+      temporary = value;
+      setDraft({ text: value, status: warning });
+    }
+  }
+
+  function download() {
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'note.txt';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
 
   return (
-    <div className="h-full flex flex-col bg-white">
-      {/* Menu Bar */}
-      <div className="bg-gray-100 border-b border-gray-300 flex">
-        <div className="px-3 py-1 text-sm hover:bg-gray-200 cursor-pointer">File</div>
-        <div className="px-3 py-1 text-sm hover:bg-gray-200 cursor-pointer">Edit</div>
-        <div className="px-3 py-1 text-sm hover:bg-gray-200 cursor-pointer">Format</div>
-        <div className="px-3 py-1 text-sm hover:bg-gray-200 cursor-pointer">View</div>
-        <div className="px-3 py-1 text-sm hover:bg-gray-200 cursor-pointer">Help</div>
+    <div className="h-full flex flex-col bg-white text-gray-900">
+      <div className="bg-gray-100 border-b border-gray-300 flex text-sm">
+        <button className="px-3 py-2 hover:bg-gray-200" onClick={download}>
+          Download .txt
+        </button>
+        <button className="px-3 py-2 hover:bg-gray-200 disabled:opacity-50" disabled={!text}
+          onClick={() => { if (confirm('Clear the saved draft?')) update(''); }}>
+          Clear
+        </button>
       </div>
-
-      {/* Text Area */}
-      <div className="flex-1 p-0">
-        <textarea
-          value={content}
-          onChange={(e) => setContent(e.target.value)}
-          className="w-full h-full resize-none border-none outline-none p-4 font-mono text-sm"
-          placeholder="Start typing here..."
-        />
-      </div>
-
-      {/* Status Bar */}
-      <div className="bg-gray-100 border-t border-gray-300 px-3 py-1 text-xs text-gray-600 flex justify-between">
-        <span>Length: {content.length}</span>
-        <span>Lines: {content.split('\n').length}</span>
+      <textarea
+        aria-label="Note"
+        value={text}
+        onChange={event => update(event.target.value)}
+        className="flex-1 min-h-0 w-full resize-none p-4 font-mono text-sm select-text"
+        placeholder="Start typing here..."
+      />
+      <div className="bg-gray-100 border-t px-3 py-1 text-xs flex flex-wrap justify-between gap-2">
+        <span role="status">{status}</span>
+        <span>Lines: {text.split('\n').length} / Characters: {Array.from(text).length}</span>
       </div>
     </div>
   );

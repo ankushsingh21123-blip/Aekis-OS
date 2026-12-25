@@ -1,9 +1,9 @@
 # Nova-OS 🪟⚡
 
-**Nova-OS** is a responsive, Windows-inspired desktop operating system running directly inside the modern web browser. Engineered with React 18, Vite 6, TypeScript 5, Zustand state management, and Tailwind CSS.
+**Nova-OS** is a responsive, Windows-inspired desktop operating system running directly inside the modern web browser. Engineered with React 18, Vite 6, TypeScript 5, React state, and Tailwind CSS.
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-nova--webos.netlify.app-00C7B7?style=for-the-badge&logo=netlify)](https://nova-webos.netlify.app)
-[![GitHub](https://img.shields.io/badge/GitHub-ankushsingh21123--blip%2FNova--OS-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ankushsingh21123-blip/Nova-OS)
+[![GitHub](https://img.shields.io/badge/GitHub-ankushsingh21123--blip%2FAekis--OS-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ankushsingh21123-blip/Aekis-OS)
 
 🌐 **Live Website:** [nova-webos.netlify.app](https://nova-webos.netlify.app)
 
@@ -20,7 +20,7 @@ Features draggable & resizable multi-tasking windows, an interactive taskbar wit
 - ⏱️ **Taskbar & Start Menu**: Interactive Start menu launcher, active application indicators, and live system tray clock.
 - 📦 **Built-In Productivity Apps**:
   - 📁 **File Explorer**: Browse file systems, directory structures, and file details.
-  - 📝 **Notepad**: Text editing workspace with live local state.
+  - 📝 **Notepad**: One draft per browser, automatic local saving, text download and a confirmed clear action. Anyone sharing this browser profile can read the draft. If saving fails, download a copy before reloading.
   - 🧮 **Calculator**: Standard calculator supporting mathematical operations.
   - ⚙️ **System Settings**: Control personalization, appearance, and desktop environment options.
 - 🌙 **Modern Design & Theming**: Polished glassmorphism effects, fluid animations, and dark mode support.
@@ -40,13 +40,13 @@ Features draggable & resizable multi-tasking windows, an interactive taskbar wit
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/ankushsingh21123-blip/Nova-OS.git
-cd Nova-OS
+git clone https://github.com/ankushsingh21123-blip/Aekis-OS.git
+cd Aekis-OS
 ```
 
 ### 2. Install dependencies
 ```bash
-npm install
+npm ci
 ```
 
 ### 3. Start development server

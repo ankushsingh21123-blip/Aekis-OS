@@ -70,3 +70,13 @@ body {
   -ms-user-select: none;
   user-select: none;
 }
+.desktop-area { height: 100dvh; }
+body:has(#nl-badge-frame) .desktop-area { height: calc(100dvh - 64px); }
+@media (max-width: 900px), (max-height: 760px) {
+  .desktop-window {
+    inset: 0 0 48px !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+  .desktop-window .cursor-se-resize { display: none; }
+}

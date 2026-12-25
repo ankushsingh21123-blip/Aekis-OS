@@ -30,6 +30,7 @@ const DraggableWindow = ({
   const windowRef = useRef<HTMLDivElement>(null);
 
   const handleMouseDown = (e: React.MouseEvent) => {
+    if ((e.target as HTMLElement).closest('button')) return;
     if (e.target === e.currentTarget || (e.target as HTMLElement).closest('.window-header')) {
       setIsDragging(true);
       setDragOffset({
@@ -86,7 +87,7 @@ const DraggableWindow = ({
         left: 0,
         top: 0,
         width: '100vw',
-        height: 'calc(100vh - 48px)',
+        height: 'calc(100% - 48px)',
       }
     : {
         left: window.position.x,
@@ -98,7 +99,7 @@ const DraggableWindow = ({
   return (
     <div
       ref={windowRef}
-      className={`absolute bg-gray-100 border border-gray-400 rounded-lg shadow-2xl overflow-hidden transition-all duration-200 window-animate ${
+      className={`desktop-window absolute bg-gray-100 border border-gray-400 rounded-lg shadow-2xl overflow-hidden transition-all duration-200 window-animate ${
         isActive ? 'ring-2 ring-blue-500' : ''
       }`}
       style={{
@@ -115,18 +116,21 @@ const DraggableWindow = ({
         </div>
         <div className="flex items-center space-x-1">
           <button
+            aria-label="Minimize window"
             onClick={onMinimize}
             className="w-6 h-6 bg-yellow-500 hover:bg-yellow-600 rounded text-xs font-bold text-white transition-colors duration-150"
           >
             _
           </button>
           <button
+            aria-label={window.isMaximized ? 'Restore window' : 'Maximize window'}
             onClick={onMaximize}
             className="w-6 h-6 bg-green-500 hover:bg-green-600 rounded text-xs font-bold text-white transition-colors duration-150"
           >
             ☐
           </button>
           <button
+            aria-label="Close window"
             onClick={onClose}
             className="w-6 h-6 bg-red-500 hover:bg-red-600 rounded text-xs font-bold text-white transition-colors duration-150"
           >

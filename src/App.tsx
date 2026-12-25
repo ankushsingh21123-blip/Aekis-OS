@@ -37,7 +37,7 @@ function App() {
   const [startMenuOpen, setStartMenuOpen] = useState(false);
 
   const openApp = (app: AppType) => {
-    const existingWindow = windows.find(w => w.appId === app.id && !w.isMinimized);
+    const existingWindow = windows.find(w => w.appId === app.id && (app.id === 'notepad' || !w.isMinimized));
     
     if (existingWindow) {
       setActiveWindow(existingWindow.id);
@@ -109,7 +109,7 @@ function App() {
   };
 
   return (
-    <div className="h-screen w-screen overflow-hidden bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 relative">
+    <div className="desktop-area w-screen overflow-hidden bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 relative">
       {/* Desktop */}
       <Desktop apps={defaultApps} onAppClick={openApp} />
       
